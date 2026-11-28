@@ -15,106 +15,94 @@ contract CertificateRegistry {
     mapping(address => bool) public authorizedIssuers;
     mapping(bytes32 => Certificate) public certificates;
 
+    // Events
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
     event IssuerAuthorized(address indexed issuer);
     event IssuerRemoved(address indexed issuer);
-
-    event CertificateRegistered(
-        bytes32 indexed certificateHash,
-        address indexed issuer,
-        uint256 timestamp
-    );
-
-    event CertificateRevoked(
-        bytes32 indexed certificateHash
-    );
+    event CertificateRegistered(bytes32 indexed certificateHash, address indexed issuer, uint256 timestamp);
+    event CertificateRevoked(bytes32 indexed certificateHash, address indexed revokedBy);
 
     constructor() {
         owner = msg.sender;
         authorizedIssuers[msg.sender] = true;
     }
 
+    // ========== Modifiers ==========
     modifier onlyOwner() {
         require(msg.sender == owner, "Only owner");
         _;
     }
 
     modifier onlyIssuer() {
-        require(
-            authorizedIssuers[msg.sender],
-            "Unauthorized issuer"
-        );
+        require(authorizedIssuers[msg.sender], "Unauthorized issuer");
         _;
     }
 
-    function authorizeIssuer(address issuer)
-        external onlyOwner
-    {
-        require(issuer != address(0), "Invalid address");
+    // ========== Owner Functions ==========
+    function transferOwnership(address newOwner) external onlyOwner {
+        require(newOwner != address(0), "Invalid address");
+        address oldOwner = owner;
+        owner = newOwner;
+        authorizedIssuers[newOwner] = true; // new owner automatically becomes issuer
+        emit OwnershipTransferred(oldOwner, newOwner);
+    }
 
+    function authorizeIssuer(address issuer) external onlyOwner {
+        require(issuer != address(0), "Invalid address");
+        require(!authorizedIssuers[issuer], "Already authorized");
         authorizedIssuers[issuer] = true;
         emit IssuerAuthorized(issuer);
     }
 
-    function removeIssuer(address issuer)
-        external onlyOwner
-    {
+    function removeIssuer(address issuer) external onlyOwner {
+        require(issuer != owner, "Cannot remove owner");
+        require(authorizedIssuers[issuer], "Not an issuer");
         authorizedIssuers[issuer] = false;
         emit IssuerRemoved(issuer);
     }
 
-    function registerCertificate(bytes32 certificateHash)
-        external onlyIssuer
-    {
-        require(
-            certificateHash != bytes32(0),
-            "Invalid hash"
-        );
+    // ========== Certificate Functions ==========
+    function registerCertificate(bytes32 certificateHash) external onlyIssuer {
+        require(certificateHash != bytes32(0), "Invalid hash");
+        require(!certificates[certificateHash].exists, "Certificate already registered");
 
-        require(
-            !certificates[certificateHash].exists,
-            "Certificate already registered"
-        );
+        certificates[certificateHash] = Certificate({
+            issuer: msg.sender,
+            issuedAt: block.timestamp,
+            exists: true,
+            revoked: false
+        });
 
-        certificates[certificateHash] = Certificate(
-            msg.sender,
-            block.timestamp,
-            true,
-            false
-        );
-
-        emit CertificateRegistered(
-            certificateHash,
-            msg.sender,
-            block.timestamp
-        );
+        emit CertificateRegistered(certificateHash, msg.sender, block.timestamp);
     }
 
-    function verifyCertificate(bytes32 certificateHash)
-        external view returns (bool)
-    {
-        Certificate memory cert =
-            certificates[certificateHash];
-
+    function verifyCertificate(bytes32 certificateHash) external view returns (bool) {
+        Certificate memory cert = certificates[certificateHash];
         return cert.exists && !cert.revoked;
     }
 
-    function revokeCertificate(bytes32 certificateHash)
-        external
-    {
-        Certificate storage cert =
-            certificates[certificateHash];
+    function revokeCertificate(bytes32 certificateHash) external {
+        Certificate storage cert = certificates[certificateHash];
 
         require(cert.exists, "Certificate not found");
         require(!cert.revoked, "Already revoked");
-
         require(
-            msg.sender == cert.issuer ||
-            msg.sender == owner,
+            msg.sender == cert.issuer || msg.sender == owner,
             "Not authorized"
         );
 
         cert.revoked = true;
+        emit CertificateRevoked(certificateHash, msg.sender);
+    }
 
-        emit CertificateRevoked(certificateHash);
+    // Extra helper function (optional but useful)
+    function getCertificate(bytes32 certificateHash) external view returns (
+        address issuer,
+        uint256 issuedAt,
+        bool exists,
+        bool revoked
+    ) {
+        Certificate memory cert = certificates[certificateHash];
+        return (cert.issuer, cert.issuedAt, cert.exists, cert.revoked);
     }
 }
