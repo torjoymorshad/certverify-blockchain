@@ -27,6 +27,11 @@ describe("CertificateRegistry - Security Tests", async function () {
     assert.equal(await registry.read.verifyCertificate([hash]), true);
   });
 
+  it("Should reject an unregistered certificate", async function () {
+    const { registry, hash } = await setup();
+    assert.equal(await registry.read.verifyCertificate([hash]), false);
+  });
+
   // ========== Security Tests ==========
   it("Should prevent registering zero hash", async function () {
     const { registry } = await setup();
@@ -50,7 +55,6 @@ describe("CertificateRegistry - Security Tests", async function () {
     await registry.write.registerCertificate([hash]);
     await registry.write.revokeCertificate([hash]);
 
-    // This should fail (your important fix)
     await assert.rejects(
       registry.write.registerCertificate([hash]),
       /Certificate already registered/
@@ -122,13 +126,29 @@ describe("CertificateRegistry - Security Tests", async function () {
     assert.equal(await registry.read.verifyCertificate([hash]), false);
   });
 
-  it("Should transfer ownership correctly", async function () {
-  const { registry, owner, newOwner } = await setup();
+  it("Should transfer ownership correctly and keep previous owner as issuer", async function () {
+    const { registry, owner, newOwner } = await setup();
 
-  await registry.write.transferOwnership([newOwner.account.address]);
+    await registry.write.transferOwnership([newOwner.account.address]);
 
-  const currentOwner = await registry.read.owner();
-  assert.equal(currentOwner.toLowerCase(), newOwner.account.address.toLowerCase());
-  assert.equal(await registry.read.authorizedIssuers([newOwner.account.address]), true);
-});
+    const currentOwner = await registry.read.owner();
+    assert.equal(currentOwner.toLowerCase(), newOwner.account.address.toLowerCase());
+
+    // New owner is issuer
+    assert.equal(await registry.read.authorizedIssuers([newOwner.account.address]), true);
+
+    // Previous owner still remains as issuer
+    assert.equal(await registry.read.authorizedIssuers([owner.account.address]), true);
+  });
+
+  it("Should prevent unauthorized ownership transfer", async function () {
+    const { registry, outsider, newOwner } = await setup();
+
+    await assert.rejects(
+      registry.write.transferOwnership([newOwner.account.address], {
+        account: outsider.account,
+      }),
+      /Only owner/
+    );
+  });
 });
