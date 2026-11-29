@@ -41,9 +41,15 @@ contract CertificateRegistry {
     // ========== Owner Functions ==========
     function transferOwnership(address newOwner) external onlyOwner {
         require(newOwner != address(0), "Invalid address");
+        require(newOwner != owner, "Already the owner");
+
         address oldOwner = owner;
         owner = newOwner;
-        authorizedIssuers[newOwner] = true; // new owner automatically becomes issuer
+
+        // New owner becomes authorized issuer
+        authorizedIssuers[newOwner] = true;
+
+        // Previous owner keeps issuer permission
         emit OwnershipTransferred(oldOwner, newOwner);
     }
 
@@ -95,7 +101,6 @@ contract CertificateRegistry {
         emit CertificateRevoked(certificateHash, msg.sender);
     }
 
-    // Extra helper function (optional but useful)
     function getCertificate(bytes32 certificateHash) external view returns (
         address issuer,
         uint256 issuedAt,
