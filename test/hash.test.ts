@@ -25,4 +25,20 @@ describe("SHA-256 Certificate Hashing", () => {
 
     assert.equal(first, second);
   });
+
+  it("should hash actual PDF binary data", async () => {
+    const pdfBytes = new TextEncoder().encode(
+      "%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF"
+    );
+
+    const result = await hashCertificate(pdfBytes.buffer);
+
+    const expected = await crypto.subtle.digest("SHA-256", pdfBytes);
+
+    const expectedHex = Array.from(new Uint8Array(expected))
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+
+    assert.equal(result, `0x${expectedHex}`);
+  });
 });
