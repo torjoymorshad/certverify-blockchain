@@ -1,0 +1,29 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.25", ranksep="0.45", fontname="Arial", label="Certificate Verification Workflow", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4ff", color="#4169a1", fontname="Arial", fontsize=11, margin="0.15,0.10"];
+  edge [color="#555555", arrowsize=0.8, fontname="Arial", fontsize=10];
+  start [label="Start", shape=oval, fillcolor="#e9f7ef", color="#2f855a"];
+  hash [label="Obtain certificate hash\n(using same hashing method)", style="rounded,dashed,filled", fillcolor="#fff7e6", color="#b7791f"];
+  query [label="Query verifyCertificate(hash)"];
+  valid [label="verifyCertificate returns true?", shape=diamond, style=filled, fillcolor="#fff7e6", color="#b7791f"];
+  good [label="Valid: record exists\nand is not revoked", fillcolor="#e9f7ef", color="#2f855a"];
+  details [label="If false, call getCertificate(hash)\nto inspect exists / revoked"];
+  exists [label="Record exists?", shape=diamond, style=filled, fillcolor="#fff7e6", color="#b7791f"];
+  missing [label="Not found / Invalid", fillcolor="#ffecec", color="#c53030"];
+  revoked [label="Revoked?", shape=diamond, style=filled, fillcolor="#fff7e6", color="#b7791f"];
+  revokedyes [label="Revoked certificate", fillcolor="#ffecec", color="#c53030"];
+  inconsistent [label="Existing, not revoked\n(check query/network consistency)", fillcolor="#e9f7ef", color="#2f855a"];
+  end [label="Display result", shape=oval, fillcolor="#e9f7ef", color="#2f855a"];
+  start -> hash -> query -> valid;
+  valid -> good [label="Yes"];
+  valid -> details [label="No"];
+  details -> exists;
+  exists -> missing [label="No"];
+  exists -> revoked [label="Yes"];
+  revoked -> revokedyes [label="Yes"];
+  revoked -> inconsistent [label="No"];
+  good -> end;
+  missing -> end;
+  revokedyes -> end;
+  inconsistent -> end;
+}
