@@ -1,0 +1,17 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.55", fontname="Arial", label="CertVerify — System Architecture (current contract + planned integration)", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4ff", color="#4169a1", fontname="Arial", fontsize=11, margin="0.15,0.10"];
+  edge [color="#555555", arrowsize=0.8, fontname="Arial", fontsize=10];
+  users [label="Certificate Issuer / Admin / Verifier", fillcolor="#e9f7ef", color="#2f855a"];
+  frontend [label="Web Frontend\n(React — assigned / integration pending)", style="rounded,dashed,filled", fillcolor="#fff7e6", color="#b7791f"];
+  wallet [label="Wallet Connection\n(MetaMask — assigned / integration pending)", style="rounded,dashed,filled", fillcolor="#fff7e6", color="#b7791f"];
+  hashing [label="Certificate Hashing\n(SHA-256 — assigned / integration pending)", style="rounded,dashed,filled", fillcolor="#fff7e6", color="#b7791f"];
+  contract [label="CertificateRegistry Smart Contract\nImplemented in Solidity", fillcolor="#f1eaff", color="#7353ba"];
+  chain [label="EVM Blockchain Network\n(Sepolia deployment planned; not verified here)", style="rounded,dashed,filled", fillcolor="#fff7e6", color="#b7791f"];
+  users -> frontend [label="use system"];
+  frontend -> wallet [label="connect / authorize"];
+  frontend -> hashing [label="certificate data"];
+  wallet -> contract [label="signed transactions / calls"];
+  hashing -> contract [label="certificate hash"];
+  contract -> chain [label="transaction state / read calls"];
+}
