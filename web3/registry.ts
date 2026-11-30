@@ -48,13 +48,19 @@ export async function registerCertificate(
   contractAddress: Address,
   certificateHash: `0x${string}`,
 ) {
+  if (walletClient.chain?.id !== sepolia.id) {
+    throw new Error("Wallet must be connected to Sepolia.");
+  }
+
   const [account] = await walletClient.getAddresses();
 
   if (!account) {
-    throw new Error("Wallet not connected");
+    throw new Error("Wallet not connected.");
   }
 
-  return walletClient.writeContract({
+  const client = createRegistryClient();
+
+  const hash = await walletClient.writeContract({
     address: contractAddress,
     abi: registryAbi,
     functionName: "registerCertificate",
@@ -62,6 +68,20 @@ export async function registerCertificate(
     account,
     chain: sepolia,
   });
+
+  const receipt = await client.waitForTransactionReceipt({
+    hash,
+  });
+
+  if (receipt.status !== "success") {
+    throw new Error("Certificate registration transaction failed.");
+  }
+
+  return {
+    hash,
+    receipt,
+    confirmed: true,
+  };
 }
 
 export async function verifyCertificate(
