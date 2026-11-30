@@ -1,0 +1,26 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.25", ranksep="0.45", fontname="Arial", label="Certificate Registration Workflow", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4ff", color="#4169a1", fontname="Arial", fontsize=11, margin="0.15,0.10"];
+  edge [color="#555555", arrowsize=0.8, fontname="Arial", fontsize=10];
+  start [label="Start", shape=oval, fillcolor="#e9f7ef", color="#2f855a"];
+  input [label="Prepare certificate data\n(Application workflow planned)"];
+  hash [label="Generate certificate hash\n(SHA-256 integration planned)", style="rounded,dashed,filled", fillcolor="#fff7e6", color="#b7791f"];
+  submit [label="Issuer submits hash\nto registerCertificate"];
+  auth [label="Caller authorized?", shape=diamond, style=filled, fillcolor="#fff7e6", color="#b7791f"];
+  authno [label="Reject: Unauthorized issuer", fillcolor="#ffecec", color="#c53030"];
+  zero [label="Hash is non-zero?", shape=diamond, style=filled, fillcolor="#fff7e6", color="#b7791f"];
+  zerono [label="Reject: Invalid hash", fillcolor="#ffecec", color="#c53030"];
+  dup [label="Already registered?", shape=diamond, style=filled, fillcolor="#fff7e6", color="#b7791f"];
+  dupyes [label="Reject: Duplicate hash", fillcolor="#ffecec", color="#c53030"];
+  save [label="Store issuer, timestamp, exists=true, revoked=false"];
+  event [label="Emit CertificateRegistered event"];
+  done [label="Registration transaction confirmed", shape=oval, fillcolor="#e9f7ef", color="#2f855a"];
+  start -> input -> hash -> submit -> auth;
+  auth -> authno [label="No"];
+  auth -> zero [label="Yes"];
+  zero -> zerono [label="No"];
+  zero -> dup [label="Yes"];
+  dup -> dupyes [label="Yes"];
+  dup -> save [label="No"];
+  save -> event -> done;
+}
