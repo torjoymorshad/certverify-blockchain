@@ -1,0 +1,262 @@
+
+.verify-page {
+  min-height: 100vh;
+  background: #080d1c;
+  color: #f4f6ff;
+  font-family: Arial, sans-serif;
+  padding-bottom: 30px;
+}
+
+.verify-navbar {
+  height: 80px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.verify-logo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.verify-logo span:last-child {
+  color: #6d8cff;
+}
+
+.verify-logo-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+  border-radius: 9px;
+  background: #5276ff;
+  color: white;
+}
+
+.verify-back-home {
+  color: #b7c0dc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.verify-back-home:hover {
+  color: #ffffff;
+}
+
+.verify-container {
+  width: 90%;
+  max-width: 760px;
+  margin: 65px auto 0;
+}
+
+.verify-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.verify-tag {
+  display: inline-block;
+  color: #8ba5ff;
+  background: rgba(82, 118, 255, 0.12);
+  border: 1px solid rgba(82, 118, 255, 0.25);
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.verify-heading h1 {
+  margin: 20px 0 12px;
+  font-size: 42px;
+  color: #ffffff;
+}
+
+.verify-heading h1 span {
+  color: #6d8cff;
+}
+
+.verify-heading p {
+  max-width: 550px;
+  margin: 0 auto;
+  color: #9ba7c5;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.verify-form {
+  padding: 35px;
+  background: #111a30;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.verify-form-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(82, 118, 255, 0.15);
+  border-radius: 12px;
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.verify-form h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  color: #ffffff;
+}
+
+.verify-description {
+  color: #929fbd;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.verify-field {
+  margin-bottom: 22px;
+}
+
+.verify-field label {
+  display: block;
+  margin-bottom: 10px;
+  color: #e1e7fa;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.verify-field input,
+.verify-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border: 1px solid #293653;
+  border-radius: 9px;
+  outline: none;
+  background: #0b1326;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.verify-field input:focus,
+.verify-field textarea:focus {
+  border-color: #6d8cff;
+}
+
+.verify-field input::placeholder,
+.verify-field textarea::placeholder {
+  color: #64718e;
+}
+
+.verify-field textarea {
+  resize: vertical;
+  min-height: 90px;
+  overflow-wrap: anywhere;
+}
+
+.verify-notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 15px;
+  margin: 25px 0;
+  border: 1px solid rgba(82, 118, 255, 0.2);
+  border-radius: 9px;
+  background: rgba(82, 118, 255, 0.08);
+}
+
+.verify-notice span {
+  font-size: 18px;
+}
+
+.verify-notice p {
+  margin: 0;
+  color: #aab7d4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.verify-submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #5276ff;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.verify-submit:hover {
+  background: #3f63ed;
+}
+
+.verify-submit span {
+  margin-left: 8px;
+}
+
+.verify-pending {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 190, 80, 0.3);
+  background: rgba(255, 190, 80, 0.08);
+}
+
+.verify-pending strong {
+  color: #ffcf78;
+  font-size: 14px;
+}
+
+.verify-pending p {
+  margin: 8px 0 0;
+  color: #bdc6da;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.verify-footer {
+  margin-top: 45px;
+  text-align: center;
+  color: #687592;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .verify-navbar {
+    padding: 0 5%;
+    height: 70px;
+  }
+
+  .verify-container {
+    margin-top: 45px;
+  }
+
+  .verify-heading h1 {
+    font-size: 32px;
+  }
+
+  .verify-form {
+    padding: 23px 18px;
+  }
+
+  .verify-back-home {
+    font-size: 12px;
+  }
+}
