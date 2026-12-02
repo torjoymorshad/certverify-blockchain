@@ -1,24 +1,24 @@
-
+/* CertVerify — complete registration stylesheet */
 .register-page {
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 80% 10%, rgba(73, 83, 190, 0.15), transparent 40%),
-    #080e20;
+  background: radial-gradient(ellipse at 80% 10%, rgba(73,83,190,.15), transparent 40%), #080e20;
   color: #f8faff;
+  color-scheme: dark;
   font-family: Inter, Arial, sans-serif;
 }
+.register-page *, .register-page *::before, .register-page *::after { box-sizing: border-box; }
 
-/* NAVBAR */
-.register-navbar {
-  height: 80px;
-  padding: 0 9%;
+/* Navigation */
+.register-page .register-navbar {
+  min-height: 80px;
+  padding: 16px 9%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  gap: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
-
-.register-logo {
+.register-page .register-logo {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -27,383 +27,101 @@
   font-weight: 800;
   text-decoration: none;
 }
-
-.register-logo > span:last-child {
-  color: #819fff;
-}
-
-.register-logo-icon {
+.register-page .register-logo > span:last-child { color: #819fff; }
+.register-page .register-logo-icon {
   width: 35px;
   height: 35px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: linear-gradient(135deg, #3978ff, #9257ff);
-  color: white !important;
+  background: linear-gradient(135deg,#3978ff,#9257ff);
+  color: white;
 }
-
-.back-home {
+.register-page .back-home {
   color: #aab8d2;
   text-decoration: none;
   font-size: 14px;
-  transition: 0.3s;
+  transition: color .2s;
 }
+.register-page .back-home:hover { color: white; }
 
-.back-home:hover {
-  color: white;
-}
+/* Heading and card */
+.register-page .register-container { width: 100%; max-width: 950px; margin: auto; padding: 65px 25px 35px; }
+.register-page .register-heading { text-align: center; margin-bottom: 40px; }
+.register-page .register-tag { color: #8daaff; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.register-page .register-heading h1 { margin: 17px 0 0; font-size: clamp(34px,5vw,48px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+.register-page .register-heading h1 span { background: linear-gradient(90deg,#6996ff,#a17aff); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.register-page .register-heading > p { max-width: 520px; margin: 15px auto 0; color: #9ba9c1; font-size: 14px; line-height: 1.8; }
+.register-page .certificate-form { min-width: 0; padding: 38px; border: 1px solid rgba(129,159,255,.16); border-radius: 17px; background: linear-gradient(145deg,#151f38,#10182d); box-shadow: 0 25px 70px rgba(0,0,0,.25); }
+.register-page .form-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 25px; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.register-page .form-title h2 { margin: 0; font-size: 21px; color: white; }
+.register-page .form-title p { margin: 8px 0 0; color: #aab8d1; font-size: 13px; line-height: 1.6; }
+.register-page .form-icon { width: 48px; height: 48px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: rgba(105,133,255,.13); font-size: 24px; }
 
-/* MAIN CONTAINER */
-.register-container {
-  width: 100%;
-  max-width: 950px;
-  margin: auto;
-  padding: 65px 25px 35px;
-  box-sizing: border-box;
-}
+/* Inputs */
+.register-page .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px 22px; }
+.register-page .form-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.register-page .form-group > label:first-child { color: #dce5f8; font-size: 13px; font-weight: 600; }
+.register-page .form-group input:not([type="file"]) { width: 100%; min-width: 0; min-height: 50px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; outline: none; background: #0c152a; color: white; font: inherit; font-size: 14px; transition: border-color .2s,box-shadow .2s; }
+.register-page .form-group input::placeholder { color: #8795ae; }
+.register-page .form-group input:focus { border-color: #698eff; box-shadow: 0 0 0 3px rgba(80,117,255,.12); }
+.register-page .form-group input[type="date"] { color-scheme: dark; }
 
-.register-heading {
-  text-align: center;
-  margin-bottom: 40px;
-}
+/* PDF upload */
+.register-page .upload-group { margin-top: 28px; }
+.register-page .upload-area { position: relative; min-height: 175px; padding: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; border: 1.5px dashed rgba(112,146,255,.45); border-radius: 14px; background: rgba(72,105,211,.06); cursor: pointer; transition: background .2s,border-color .2s; }
+.register-page .upload-area:hover { background: rgba(72,105,211,.13); border-color: #819fff; }
+.register-page .upload-area:focus-within { outline: 2px solid #819fff; outline-offset: 4px; }
+.register-page .upload-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgba(93,132,255,.17); color: #9bb4ff; font-size: 26px; }
+.register-page .upload-area strong { color: #e4eaff; font-size: 15px; }
+.register-page .upload-area small { color: #aab8d1; font-size: 12px; }
+.register-page .upload-area input[type="file"] { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.register-page .upload-area:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.register-page .file-name { margin-top: 8px; color: #8daaff; font-size: 13px; overflow-wrap: anywhere; }
 
-.register-tag {
-  color: #8daaff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
+/* Hash, wallet and transaction information */
+.register-page .hash-result { min-width: 0; margin-top: 18px; padding: 22px; border: 1px solid rgba(90,220,160,.3); border-radius: 13px; background: rgba(55,190,130,.08); overflow-wrap: anywhere; }
+.register-page .hash-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.register-page .hash-heading strong { color: #65dba7; font-size: 15px; }
+.register-page .hash-heading span { color: #65dba7; font-size: 12px; font-weight: 600; }
+.register-page .hash-result p { margin: 12px 0 0; color: #dce5f8; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+.register-page .copy-hash-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin-top: 14px; padding: 10px 17px; border: 1px solid rgba(105,150,255,.35); border-radius: 9px; background: rgba(80,117,255,.12); color: #b7c8ff; font-size: 13px; font-weight: 600; text-decoration: none; text-align: center; white-space: normal; cursor: pointer; transition: background .2s; }
+.register-page .copy-hash-button:hover { background: rgba(80,117,255,.25); }
+.register-page .hash-error { margin-top: 8px; padding: 14px 16px; border: 1px solid rgba(248,113,113,.35); border-radius: 9px; background: rgba(239,68,68,.08); color: #fca5a5; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.register-page .form-notice { display: flex; align-items: flex-start; gap: 12px; margin-top: 25px; padding: 18px; border: 1px solid rgba(90,143,255,.18); border-radius: 12px; background: rgba(66,112,230,.08); }
+.register-page .form-notice > span { flex-shrink: 0; font-size: 20px; }
+.register-page .form-notice p { min-width: 0; margin: 0; color: #aab8d1; font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
 
-.register-heading h1 {
-  margin-top: 17px;
-  font-size: clamp(34px, 5vw, 48px);
-  font-weight: 800;
-  letter-spacing: -1.5px;
-}
+/* Buttons and footer */
+.register-page .register-submit { width: 100%; min-height: 54px; margin-top: 25px; padding: 15px 20px; border: none; border-radius: 11px; background: linear-gradient(110deg,#3976f6,#7554ed); color: white; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 25px rgba(71,99,232,.16); transition: transform .2s,box-shadow .2s; }
+.register-page .register-submit span { margin-left: 9px; }
+.register-page .register-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(71,99,232,.3); }
+.register-page .register-submit:disabled { opacity: .6; cursor: not-allowed; box-shadow: none; }
+.register-page .form-footer,.register-page .register-footer { color: #9ba9c1; font-size: 12px; text-align: center; line-height: 1.6; }
+.register-page .form-footer { margin-top: 15px; }
+.register-page .register-footer { margin-top: 35px; }
+.register-page button:focus-visible,.register-page a:focus-visible,.register-page input:focus-visible { outline: 2px solid #9bb4ff; outline-offset: 4px; }
 
-.register-heading h1 span {
-  background: linear-gradient(90deg, #6996ff, #a17aff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.register-heading > p {
-  max-width: 520px;
-  margin: 15px auto 0;
-  color: #9ba9c1;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* FORM CARD */
-.certificate-form {
-  padding: 38px;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 17px;
-  background: linear-gradient(145deg, #151f38, #10182d);
-  box-shadow: 0 25px 70px rgba(0,0,0,0.25);
-}
-
-.form-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 25px;
-  margin-bottom: 30px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-
-.form-title h2 {
-  font-size: 21px;
-  color: white;
-}
-
-.form-title p {
-  margin-top: 8px;
-  color: #94a3bd;
-  font-size: 13px;
-}
-
-.form-icon {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: rgba(105,133,255,0.13);
-  font-size: 24px;
-}
-
-/* INPUT GRID */
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px 22px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
-.form-group > label:first-child {
-  color: #dce5f8;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.form-group input:not([type="file"]) {
-  width: 100%;
-  box-sizing: border-box;
-  height: 49px;
-  padding: 0 15px;
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 8px;
-  outline: none;
-  background: #0c152a;
-  color: white;
-  font-size: 13px;
-  transition: 0.3s;
-}
-
-.form-group input::placeholder {
-  color: #687792;
-}
-
-.form-group input:focus {
-  border-color: #698eff;
-  box-shadow: 0 0 0 3px rgba(80,117,255,0.12);
-}
-
-.form-group input[type="date"] {
-  color-scheme: dark;
-}
-
-/* FILE UPLOAD */
-.upload-group {
-  margin-top: 28px;
-}
-
-.upload-area {
-  min-height: 150px;
-  padding: 23px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1.5px dashed rgba(112,146,255,0.45);
-  border-radius: 10px;
-  background: rgba(72,105,211,0.06);
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.upload-area:hover {
-  background: rgba(72,105,211,0.13);
-  border-color: #819fff;
-}
-
-.upload-icon {
-  width: 37px;
-  height: 37px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(93,132,255,0.17);
-  color: #9bb4ff;
-  font-size: 24px;
-}
-
-.upload-area strong {
-  color: #e4eaff;
-  font-size: 13px;
-}
-
-.upload-area small {
-  color: #8594af;
-  font-size: 11px;
-}
-
-.upload-area input[type="file"] {
-  display: none;
-}
-
-/* FILE NAME */
-.file-name {
-  margin-top: 8px;
-  color: #8daaff;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-/* ERROR */
-.hash-error {
-  margin-top: 8px;
-  color: #ff7777;
-  font-size: 13px;
-}
-
-/* HASH RESULT */
-.hash-result {
-  margin-top: 18px;
-  padding: 18px;
-  border: 1px solid rgba(90,220,160,0.3);
-  border-radius: 10px;
-  background: rgba(55,190,130,0.08);
-  overflow-wrap: anywhere;
-}
-
-.hash-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.hash-heading strong {
-  color: #65dba7;
-  font-size: 13px;
-}
-
-.hash-heading span {
-  color: #65dba7;
-  font-size: 11px;
-}
-
-.hash-result p {
-  margin-top: 12px;
-  color: #dce5f8;
-  font-size: 12px;
-  line-height: 1.8;
-  word-break: break-all;
-}
-
-.copy-hash-button {
-  margin-top: 14px;
-  padding: 9px 15px;
-  border: 1px solid rgba(105,150,255,0.35);
-  border-radius: 7px;
-  background: rgba(80,117,255,0.12);
-  color: #9bb4ff;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.copy-hash-button:hover {
-  background: rgba(80,117,255,0.25);
-}
-
-/* NOTICE */
-.form-notice {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 25px;
-  padding: 15px;
-  border: 1px solid rgba(90,143,255,0.18);
-  border-radius: 9px;
-  background: rgba(66,112,230,0.08);
-}
-
-.form-notice > span {
-  font-size: 20px;
-}
-
-.form-notice p {
-  color: #aab8d1;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-/* SUBMIT BUTTON */
-.register-submit {
-  width: 100%;
-  height: 52px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 9px;
-  background: linear-gradient(110deg, #3976f6, #7554ed);
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.register-submit span {
-  margin-left: 9px;
-}
-
-.register-submit:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(71,99,232,0.3);
-}
-
-.register-submit:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.form-footer {
-  margin-top: 15px;
-  color: #77859f;
-  font-size: 11px;
-  text-align: center;
-}
-
-.register-footer {
-  margin-top: 35px;
-  color: #77859f;
-  font-size: 11px;
-  text-align: center;
-}
-
-/* MOBILE */
+/* Responsive layout */
 @media (max-width: 600px) {
-  .register-navbar {
-    height: 70px;
-    padding: 0 5%;
-  }
-
-  .register-logo {
-    font-size: 19px;
-  }
-
-  .back-home {
-    font-size: 12px;
-  }
-
-  .register-container {
-    padding: 45px 15px 25px;
-  }
-
-  .register-heading {
-    margin-bottom: 30px;
-  }
-
-  .register-heading h1 {
-    font-size: 34px;
-  }
-
-  .certificate-form {
-    padding: 23px 17px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .form-title h2 {
-    font-size: 18px;
-  }
-
-  .hash-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+  .register-page .register-navbar { min-height: 70px; padding: 15px 5%; flex-wrap: wrap; }
+  .register-page .register-logo { font-size: 19px; }
+  .register-page .back-home { font-size: 12px; }
+  .register-page .register-container { padding: 35px 15px 25px; }
+  .register-page .register-heading { margin-bottom: 30px; }
+  .register-page .register-heading h1 { font-size: clamp(28px,8vw,36px); }
+  .register-page .certificate-form { padding: 22px 16px; }
+  .register-page .form-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .register-page .form-title h2 { font-size: 18px; }
+  .register-page .form-group input:not([type="file"]) { font-size: 16px; }
+  .register-page .upload-area { min-height: 150px; padding: 18px; }
+  .register-page .hash-heading { align-items: flex-start; flex-direction: column; }
+  .register-page .hash-result { padding: 16px; }
+  .register-page .copy-hash-button { width: 100%; }
+  .register-page .register-submit { font-size: 14px; }
+  .register-page .form-notice { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .register-page *, .register-page *::before, .register-page *::after { animation: none !important; transition: none !important; }
 }
