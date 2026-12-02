@@ -1,14 +1,12 @@
-
 import {
   createWalletClient,
   custom,
   type Address,
 } from "viem";
+
 import { sepolia } from "viem/chains";
 
 type EthereumProvider = Parameters<typeof custom>[0];
-
-const SEPOLIA_CHAIN_ID = 11155111;
 
 export async function connectWallet(): Promise<{
   address: Address;
@@ -30,32 +28,38 @@ export async function connectWallet(): Promise<{
       transport: custom(ethereum),
     });
 
-    const chainId = await walletClient.getChainId();
-
-    if (chainId !== SEPOLIA_CHAIN_ID) {
-      throw new Error(
-        "Please switch MetaMask to the Sepolia network."
-      );
-    }
-
+    // Request wallet connection
     const [address] = await walletClient.requestAddresses();
 
     if (!address) {
       throw new Error("No wallet account was selected.");
     }
 
-    return { address, walletClient };
-  } catch (error) {
-    if (
-      error instanceof Error &&
-      error.message.includes("Sepolia")
-    ) {
-      throw error;
+    // Check current network
+    const chainId = await walletClient.getChainId();
+
+    // Request switch to Sepolia
+    if (chainId !== sepolia.id) {
+      await walletClient.switchChain({
+        id: sepolia.id,
+      });
     }
 
+    // Confirm correct network
+    const confirmedChainId = await walletClient.getChainId();
+
+    if (confirmedChainId !== sepolia.id) {
+      throw new Error("Please switch MetaMask to Sepolia.");
+    }
+
+    return { address, walletClient };
+
+  } catch (error) {
     throw new Error(
       `Wallet connection failed: ${
-        error instanceof Error ? error.message : "Unknown error"
+        error instanceof Error
+          ? error.message
+          : "Unknown error"
       }`
     );
   }
