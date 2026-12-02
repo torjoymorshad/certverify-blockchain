@@ -1,5 +1,15 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { isAddress, zeroAddress } from 'viem'
+import { connectWallet } from '../../web3/wallet.ts'
+import {
+  getContractOwner,
+  getCertificate,
+  isAuthorizedIssuer,
+  authorizeIssuer,
+  removeIssuer,
+  revokeCertificate,
+} from '../../web3/registry.ts'
 import { getRegistryEventHistory } from '../../web3/history.ts'
 import './AdminDashboard.css'
 
@@ -28,6 +38,38 @@ function AdminDashboard() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
+  const [walletAddress, setWalletAddress] = useState('')
+  const [ownerAddress, setOwnerAddress] = useState('')
+  const [issuerAddress, setIssuerAddress] = useState('')
+  const [issuerStatus, setIssuerStatus] = useState('')
+  const [actionBusy, setActionBusy] = useState(false)
+  const [actionError, setActionError] = useState('')
+  const [actionStatus, setActionStatus] = useState('')
+  const [actionTx, setActionTx] = useState('')
+
+  const isOwner = Boolean(walletAddress && ownerAddress &&
+    walletAddress.toLowerCase() === ownerAddress.toLowerCase())
+
+  // Invalidate displayed permissions whenever the wallet changes.
+  useEffect(() => {
+    const provider = globalThis.ethereum
+    if (!provider) return
+
+    const resetWallet = () => {
+      setWalletAddress('')
+      setOwnerAddress('')
+    }
+
+    provider.on?.('accountsChanged', resetWallet)
+    provider.on?.('chainChanged', resetWallet)
+    provider.on?.('disconnect', resetWallet)
+
+    return () => {
+      provider.removeListener?.('accountsChanged', resetWallet)
+      provider.removeListener?.('chainChanged', resetWallet)
+      provider.removeListener?.('disconnect', resetWallet)
+    }
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -70,6 +112,112 @@ function AdminDashboard() {
     setError('')
     setRefreshKey(previous => previous + 1)
   }
+
+  // All write operations recheck the wallet and on-chain permissions.
+  const getSession = async () => {
+    const session = await connectWallet()
+    const owner = await getContractOwner(CONTRACT_ADDRESS)
+    setWalletAddress(session.address)
+    setOwnerAddress(owner)
+    return { ...session, owner }
+  }
+
+  const runAction = async (action) => {
+    if (actionBusy) return
+    setActionBusy(true)
+    setActionError('')
+    setActionStatus('')
+    setActionTx('')
+
+    try {
+      await action()
+    } catch (err) {
+      setActionError(err.shortMessage || err.message || 'Operation failed.')
+      setActionStatus('')
+    } finally {
+      setActionBusy(false)
+    }
+  }
+
+  const handleConnect = () => runAction(async () => {
+    await getSession()
+    setActionStatus('Wallet connected. Permissions checked on Sepolia.')
+  })
+
+  const getIssuerInput = () => {
+    const address = issuerAddress.trim()
+    if (!isAddress(address) || address.toLowerCase() === zeroAddress) {
+      throw new Error('Enter a valid non-zero Ethereum wallet address.')
+    }
+    return address.toLowerCase()
+  }
+
+  const handleCheckIssuer = () => runAction(async () => {
+    setIssuerStatus('')
+    const target = getIssuerInput()
+    const authorized = await isAuthorizedIssuer(CONTRACT_ADDRESS, target)
+    setIssuerStatus(`${target}: ${authorized ? 'Authorized issuer' : 'Not authorized'}`)
+  })
+
+  const handleIssuerChange = (operation) => runAction(async () => {
+    setIssuerStatus('')
+    const target = getIssuerInput()
+    const { address, walletClient, owner } = await getSession()
+
+    if (address.toLowerCase() !== owner.toLowerCase()) {
+      throw new Error('Only the contract owner can manage issuers.')
+    }
+
+    if (operation === 'remove' && target === owner.toLowerCase()) {
+      throw new Error('The contract owner cannot be removed as an issuer.')
+    }
+
+    const authorized = await isAuthorizedIssuer(CONTRACT_ADDRESS, target)
+    if (operation === 'authorize' && authorized) {
+      setIssuerStatus(`${target}: Already authorized`)
+      return
+    }
+    if (operation === 'remove' && !authorized) {
+      setIssuerStatus(`${target}: Not currently authorized`)
+      return
+    }
+
+    const verb = operation === 'authorize' ? 'Authorize' : 'Remove'
+    if (!window.confirm(`${verb} issuer ${target} on Sepolia?`)) return
+
+    setActionStatus('Confirm the transaction in MetaMask. Waiting for blockchain confirmation...')
+    const result = operation === 'authorize'
+      ? await authorizeIssuer(walletClient, CONTRACT_ADDRESS, target)
+      : await removeIssuer(walletClient, CONTRACT_ADDRESS, target)
+
+    setActionTx(result.hash)
+    setActionStatus('Issuer management transaction confirmed.')
+    setIssuerStatus(`${target}: ${operation === 'authorize' ? 'Authorized' : 'Removed'}`)
+    refreshData()
+  })
+
+  const handleRevoke = (certificate) => runAction(async () => {
+    const { address, walletClient, owner } = await getSession()
+    const [issuer, , exists, revoked] = await getCertificate(
+      CONTRACT_ADDRESS, certificate.hash
+    )
+
+    if (!exists) throw new Error('Certificate is not registered.')
+    if (revoked) throw new Error('Certificate is already revoked.')
+
+    const account = address.toLowerCase()
+    if (account !== owner.toLowerCase() && account !== issuer.toLowerCase()) {
+      throw new Error('Only the original issuer or contract owner can revoke this certificate.')
+    }
+
+    if (!window.confirm(`Permanently revoke certificate ${certificate.hash}? This cannot be undone.`)) return
+
+    setActionStatus('Confirm the revocation in MetaMask. Waiting for blockchain confirmation...')
+    const result = await revokeCertificate(walletClient, CONTRACT_ADDRESS, certificate.hash)
+    setActionTx(result.hash)
+    setActionStatus('Certificate revocation confirmed.')
+    refreshData()
+  })
 
   // Reconstruct certificate records from blockchain events
   const certificateMap = new Map()
@@ -132,6 +280,7 @@ function AdminDashboard() {
     { name: 'Dashboard', icon: '▦' },
     { name: 'Certificates', icon: '▤' },
     { name: 'Event History', icon: '◷' },
+    { name: 'Issuer Management', icon: '⚙' },
     { name: 'Verification', icon: '✓' },
     { name: 'Settings', icon: '⚙' },
   ]
@@ -154,7 +303,7 @@ function AdminDashboard() {
 
           <div>
             <strong>Blockchain Dashboard</strong>
-            <small>Public Read-Only Access</small>
+            <small>{isOwner ? 'Contract Owner' : walletAddress ? 'Connected Wallet' : 'Public Read-Only Access'}</small>
           </div>
         </div>
 
@@ -227,6 +376,33 @@ function AdminDashboard() {
           </button>
 
         </div>
+
+        <section className="admin-table-section" style={{ marginBottom: '20px' }}>
+          <div className="admin-table-header">
+            <div>
+              <h2>Wallet & Permissions</h2>
+              <p>{walletAddress ? `${shorten(walletAddress)} · ${isOwner ? 'Contract owner' : 'Connected account'}` : 'Connect MetaMask to manage certificates.'}</p>
+              {ownerAddress && <p title={ownerAddress}>Contract owner: {shorten(ownerAddress)}</p>}
+            </div>
+            <button
+              type="button"
+              className="admin-view-all"
+              onClick={handleConnect}
+              disabled={actionBusy}
+            >
+              {actionBusy ? 'Please confirm...' : walletAddress ? 'Reconnect Wallet' : 'Connect Wallet'}
+            </button>
+          </div>
+          <div style={{ padding: '0 20px 16px', overflowWrap: 'anywhere' }}>
+            {actionError && <p role="alert" style={{ color: '#f87171' }}>{actionError}</p>}
+            {actionStatus && <p role="status">{actionStatus}</p>}
+            {actionTx && (
+              <a href={`https://sepolia.etherscan.io/tx/${actionTx}`} target="_blank" rel="noopener noreferrer" style={{ color: '#818cf8' }}>
+                View Confirmed Transaction ↗
+              </a>
+            )}
+          </div>
+        </section>
 
         {error && (
           <div
@@ -377,6 +553,7 @@ function AdminDashboard() {
                     <th>Registration Date</th>
                     <th>Transaction</th>
                     <th>Status</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
 
@@ -427,12 +604,28 @@ function AdminDashboard() {
                           </span>
                         </td>
 
+                        <td>
+                          {certificate.status === 'Active' && walletAddress && (
+                            isOwner || walletAddress.toLowerCase() === certificate.issuer?.toLowerCase()
+                          ) ? (
+                            <button
+                              type="button"
+                              className="admin-view-all"
+                              style={{ color: '#f87171' }}
+                              onClick={() => handleRevoke(certificate)}
+                              disabled={actionBusy || loading}
+                            >
+                              Revoke
+                            </button>
+                          ) : '—'}
+                        </td>
+
                       </tr>
                     ))}
 
                   {loading && (
                     <tr>
-                      <td colSpan="5" className="admin-empty">
+                      <td colSpan="6" className="admin-empty">
                         Loading blockchain records...
                       </td>
                     </tr>
@@ -440,7 +633,7 @@ function AdminDashboard() {
 
                   {!loading && error && (
                     <tr>
-                      <td colSpan="5" className="admin-empty">
+                      <td colSpan="6" className="admin-empty">
                         Blockchain data is unavailable.
                       </td>
                     </tr>
@@ -450,7 +643,7 @@ function AdminDashboard() {
                     !error &&
                     filteredCertificates.length === 0 && (
                       <tr>
-                        <td colSpan="5" className="admin-empty">
+                        <td colSpan="6" className="admin-empty">
                           No matching certificates found.
                         </td>
                       </tr>
@@ -558,6 +751,46 @@ function AdminDashboard() {
 
             </div>
 
+          </section>
+        )}
+
+        {activeMenu === 'Issuer Management' && (
+          <section className="admin-table-section">
+            <div className="admin-table-header">
+              <div>
+                <h2>Issuer Management</h2>
+                <p>Anyone can check issuer permissions. Only the contract owner can change them.</p>
+              </div>
+            </div>
+            <div style={{ padding: '20px', overflowWrap: 'anywhere' }}>
+              <label htmlFor="issuer-address">Issuer wallet address</label>
+              <div className="admin-search" style={{ marginTop: '12px' }}>
+                <input
+                  id="issuer-address"
+                  type="text"
+                  placeholder="0x..."
+                  value={issuerAddress}
+                  disabled={actionBusy}
+                  onChange={event => {
+                    setIssuerAddress(event.target.value)
+                    setIssuerStatus('')
+                  }}
+                />
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '16px' }}>
+                <button type="button" className="admin-view-all" onClick={handleCheckIssuer} disabled={actionBusy || !issuerAddress.trim()}>
+                  Check Authorization
+                </button>
+                <button type="button" className="admin-view-all" onClick={() => handleIssuerChange('authorize')} disabled={actionBusy || !isOwner || !issuerAddress.trim()}>
+                  Authorize Issuer
+                </button>
+                <button type="button" className="admin-view-all" onClick={() => handleIssuerChange('remove')} disabled={actionBusy || !isOwner || !issuerAddress.trim()}>
+                  Remove Issuer
+                </button>
+              </div>
+              {issuerStatus && <p role="status" style={{ marginTop: '16px' }}>{issuerStatus}</p>}
+              {!isOwner && <p style={{ marginTop: '16px' }}>Connect the contract owner wallet to authorize or remove issuers.</p>}
+            </div>
           </section>
         )}
 
