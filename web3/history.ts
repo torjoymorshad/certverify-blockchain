@@ -1,4 +1,3 @@
-
 import {
   createPublicClient,
   http,
@@ -17,10 +16,10 @@ const historyAbi = parseAbi([
   "event CertificateRevoked(bytes32 indexed certificateHash, address indexed revokedBy)",
 ]);
 
-// Connect to Sepolia
+// Connect to Sepolia using PublicNode RPC
 const publicClient = createPublicClient({
   chain: sepolia,
-  transport: http(),
+  transport: http("https://ethereum-sepolia-rpc.publicnode.com"),
 });
 
 // Retrieve all events from the CertificateRegistry contract
@@ -72,12 +71,13 @@ export async function getRegistryEventHistory(
       }),
     ]);
 
+  // Sort events by block number and log index
   const events = [
-  ...registrations,
-  ...revocations,
-  ...authorizations,
-  ...removals,
-  ...transfers,
+    ...registrations,
+    ...revocations,
+    ...authorizations,
+    ...removals,
+    ...transfers,
   ].sort((a, b) => {
     const blockA = a.blockNumber ?? 0n;
     const blockB = b.blockNumber ?? 0n;
@@ -94,7 +94,7 @@ export async function getRegistryEventHistory(
     return 0;
   });
 
-  // Retrieve timestamps for the blocks containing events
+  // Retrieve timestamps for blocks containing events
   const blockNumbers = [
     ...new Set(
       events
