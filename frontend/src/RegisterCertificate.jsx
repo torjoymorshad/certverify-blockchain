@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './RegisterCertificate.css'
@@ -49,7 +48,7 @@ function RegisterCertificate() {
         .join('')
 
       setCertificateHash(hash)
-    } catch (err) {
+    } catch {
       setCertificateHash('')
       setError('Unable to generate certificate hash.')
     }
@@ -59,7 +58,7 @@ function RegisterCertificate() {
     try {
       await navigator.clipboard.writeText(certificateHash)
       setCopied(true)
-    } catch (err) {
+    } catch {
       setError('Unable to copy hash.')
     }
   }
