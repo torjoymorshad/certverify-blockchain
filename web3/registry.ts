@@ -1,10 +1,10 @@
-
 import {
   createPublicClient,
   http,
   type Address,
   type WalletClient,
 } from "viem";
+
 import { sepolia } from "viem/chains";
 
 export const registryAbi = [
@@ -36,13 +36,17 @@ export const registryAbi = [
   },
 ] as const;
 
+// Connect to Ethereum Sepolia using PublicNode RPC
 export function createRegistryClient() {
   return createPublicClient({
     chain: sepolia,
-    transport: http(),
+    transport: http(
+      "https://ethereum-sepolia-rpc.publicnode.com"
+    ),
   });
 }
 
+// Register a certificate on the blockchain
 export async function registerCertificate(
   walletClient: WalletClient,
   contractAddress: Address,
@@ -74,7 +78,9 @@ export async function registerCertificate(
   });
 
   if (receipt.status !== "success") {
-    throw new Error("Certificate registration transaction failed.");
+    throw new Error(
+      "Certificate registration transaction failed."
+    );
   }
 
   return {
@@ -84,6 +90,7 @@ export async function registerCertificate(
   };
 }
 
+// Verify a certificate against the blockchain
 export async function verifyCertificate(
   contractAddress: Address,
   certificateHash: `0x${string}`,

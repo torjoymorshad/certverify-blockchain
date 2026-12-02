@@ -1,5 +1,6 @@
-
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { connectWallet } from '../../web3/wallet.ts'
 import './App.css'
 
 import RegisterCertificate from './RegisterCertificate'
@@ -7,6 +8,38 @@ import VerifyCertificate from './VerifyCertificate'
 import AdminDashboard from './AdminDashboard'
 
 function Home() {
+  const [walletAddress, setWalletAddress] = useState('')
+  const [connecting, setConnecting] = useState(false)
+
+  useEffect(() => {
+    const provider = globalThis.ethereum
+
+    if (!provider) return
+
+    const resetWallet = () => setWalletAddress('')
+
+    provider.on?.('accountsChanged', resetWallet)
+    provider.on?.('chainChanged', resetWallet)
+
+    return () => {
+      provider.removeListener?.('accountsChanged', resetWallet)
+      provider.removeListener?.('chainChanged', resetWallet)
+    }
+  }, [])
+
+  const handleConnectWallet = async () => {
+    setConnecting(true)
+
+    try {
+      const { address } = await connectWallet()
+      setWalletAddress(address)
+    } catch (error) {
+      alert(error.message || 'Wallet connection failed.')
+    } finally {
+      setConnecting(false)
+    }
+  }
+
   return (
     <div className="app">
       <nav className="navbar">
@@ -21,8 +54,17 @@ function Home() {
           <a href="#about">About</a>
         </div>
 
-        <button className="nav-button">
-          <span>◈</span> Connect Wallet
+        <button
+          className="nav-button"
+          onClick={handleConnectWallet}
+          disabled={connecting}
+        >
+          <span>◈</span>
+          {connecting
+            ? 'Connecting...'
+            : walletAddress
+              ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`
+              : 'Connect Wallet'}
         </button>
       </nav>
 
@@ -111,8 +153,8 @@ function Home() {
             <div className="security-badge">
               <span className="security-check">✓</span>
               <div>
-                <strong>100% Secure</strong>
-                <small>Blockchain Verified</small>
+                <strong>Blockchain Protected</strong>
+                <small>Secure Verification</small>
               </div>
             </div>
           </div>
