@@ -260,3 +260,251 @@
     font-size: 12px;
   }
 }
+
+/* FINAL VERIFICATION UI POLISH */
+
+.verify-page {
+  color-scheme: dark;
+  font-family: Inter, Arial, sans-serif;
+  background:
+    radial-gradient(
+      ellipse at 80% 10%,
+      rgba(73, 83, 190, 0.15),
+      transparent 40%
+    ),
+    #080e20;
+}
+
+/* Navigation */
+
+.verify-page .verify-navbar {
+  gap: 16px;
+}
+
+.verify-page .verify-logo-icon {
+  background: linear-gradient(135deg, #3978ff, #9257ff);
+  flex-shrink: 0;
+}
+
+.verify-page .verify-heading h1 {
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.verify-page .verify-heading h1 span {
+  background: linear-gradient(90deg, #6996ff, #a17aff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Verification form */
+
+.verify-page .verify-form {
+  min-width: 0;
+  padding: 38px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #151f38, #10182d);
+  border-color: rgba(129, 159, 255, 0.16);
+}
+
+.verify-page .verify-description {
+  line-height: 1.8;
+}
+
+.verify-page .verify-field input,
+.verify-page .verify-field textarea {
+  border-radius: 11px;
+  min-height: 50px;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.verify-page .verify-field input:focus,
+.verify-page .verify-field textarea:focus {
+  border-color: #819fff;
+  box-shadow: 0 0 0 3px rgba(80, 117, 255, 0.15);
+}
+
+.verify-page .verify-field input::placeholder,
+.verify-page .verify-field textarea::placeholder {
+  color: #8795ae;
+}
+
+/* Professional PDF upload button */
+
+.verify-page input[type="file"] {
+  padding: 18px;
+  border: 1.5px dashed rgba(112, 146, 255, 0.45);
+  background: rgba(72, 105, 211, 0.06);
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.verify-page input[type="file"]:hover:not(:disabled) {
+  border-color: #819fff;
+  background: rgba(72, 105, 211, 0.13);
+}
+
+.verify-page input[type="file"]::file-selector-button {
+  margin-right: 14px;
+  padding: 11px 17px;
+  border: 1px solid rgba(105, 150, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(80, 117, 255, 0.18);
+  color: #dce5ff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verify-page input[type="file"]::file-selector-button:hover {
+  background: rgba(80, 117, 255, 0.3);
+}
+
+.verify-page .verify-field textarea {
+  min-height: 100px;
+  line-height: 1.7;
+  font-family: Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.verify-page .verify-field input:disabled,
+.verify-page .verify-field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Privacy notice */
+
+.verify-page .verify-notice {
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.verify-page .verify-notice span {
+  flex-shrink: 0;
+}
+
+.verify-page .verify-notice p {
+  line-height: 1.8;
+}
+
+/* Verification button */
+
+.verify-page .verify-submit {
+  min-height: 54px;
+  padding: 15px 20px;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #3976f6, #7554ed);
+  box-shadow: 0 8px 25px rgba(71, 99, 232, 0.16);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.verify-page .verify-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(71, 99, 232, 0.3);
+}
+
+.verify-page .verify-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Verification results */
+
+.verify-page [role="status"],
+.verify-page [role="alert"] {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.verify-page [role="status"] h2 {
+  font-size: clamp(20px, 4vw, 25px);
+  margin-bottom: 10px;
+}
+
+.verify-page [role="status"] a {
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* Keyboard accessibility */
+
+.verify-page button:focus-visible,
+.verify-page a:focus-visible,
+.verify-page input:focus-visible,
+.verify-page textarea:focus-visible {
+  outline: 2px solid #9bb4ff;
+  outline-offset: 4px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .verify-page .verify-navbar {
+    padding: 15px 5%;
+    min-height: 70px;
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .verify-page .verify-logo {
+    font-size: 19px;
+  }
+
+  .verify-page .verify-container {
+    width: calc(100% - 30px);
+    margin-top: 35px;
+  }
+
+  .verify-page .verify-heading h1 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .verify-page .verify-form {
+    padding: 23px 16px;
+  }
+
+  .verify-page .verify-form h2 {
+    font-size: 20px;
+  }
+
+  .verify-page .verify-field input,
+  .verify-page .verify-field textarea {
+    font-size: 16px;
+  }
+
+  .verify-page input[type="file"] {
+    padding: 12px;
+  }
+
+  .verify-page input[type="file"]::file-selector-button {
+    padding: 9px 12px;
+    margin-right: 8px;
+  }
+
+  .verify-page .verify-notice {
+    padding: 14px;
+  }
+
+  .verify-page .verify-submit {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .verify-page *,
+  .verify-page *::before,
+  .verify-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
