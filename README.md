@@ -259,7 +259,7 @@ For the dependency remediation history, see [Security Review](docs/security-revi
 - [Certificate verification workflow](docs/diagrams/certificate-verification-workflow.png)
 - [Security review](docs/security-review.md)
 
-The technical documentation, user guide and diagrams were prepared during development and may still describe earlier project stages. This README records the current integrated release status.
+The technical documentation, user guide and workflow diagrams have been updated to reflect the deployed academic testnet release.
 
 ## Team Contributions
 
@@ -278,7 +278,7 @@ Developed as a six-member academic blockchain project at Tongmyong University.
 
 - Complete the wallet security warning investigation and verify bundled dependencies.
 - Validate live registration, revocation and owner-side issuer administration with dedicated test accounts.
-- Update the technical documentation, user guide and diagrams to match the deployed system.
+
 - Add browser-based automated end-to-end tests and continuous integration checks.
 - Improve RPC resilience, event pagination and frontend bundle size.
 - Explore institution identity verification and governance for real-world use.

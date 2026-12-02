@@ -1,48 +1,94 @@
 # CertVerify User Guide
 
-## 1. About This Guide
-This guide explains the intended certificate registration and verification process for CertVerify. In the repository snapshot used to prepare this guide, the smart contract is available but the integrated web interface and deployment are not confirmed as complete. The instructions below therefore describe contract behavior and the intended user workflow; UI-specific steps should be updated after the frontend is merged and deployed.
+**v1.0.0 academic testnet pre-release — 3 December 2026 (KST)**
 
-## 2. User Roles
-- **Owner/Admin:** manages issuer authorization, can revoke certificates, and can transfer ownership.
-- **Authorized Issuer:** registers certificate hashes and can revoke certificates they issued.
-- **Verifier:** checks a certificate hash. Verification is a read-only contract operation.
-## 3. Certificate Registration (Intended Workflow)
-1. An issuer signs in/connects through the application once the wallet integration is available.
-2. The issuer prepares certificate information in the application.
-3. The application computes a certificate hash from the defined certificate input. The exact input format and hashing method must be documented by the integrated frontend team.
-4. The issuer submits the hash to `registerCertificate`.
-5. The contract checks that the caller is authorized, the hash is non-zero, and the hash has not previously been registered.
-6. If checks pass, the contract stores the issuer, timestamp, existence flag, and revoked flag, then emits `CertificateRegistered`.
-7. The transaction must be confirmed on the selected blockchain network before the registration can be treated as complete.
-## 4. Certificate Verification (Intended Workflow)
-1. Obtain the certificate's hash using the same hashing process used during registration.
-2. Submit/query that hash using `verifyCertificate`.
-3. If it returns `true`, the hash is registered and not revoked.
-4. If it returns `false`, use `getCertificate` to determine whether the certificate is unregistered or revoked.
-5. Report the result without exposing unnecessary personal information.
-## 5. Verification Results
-- **Valid:** a record exists and is not revoked.
-- **Not found / Invalid:** no certificate record exists for that hash.
-- **Revoked:** a record exists, but it has been revoked. A revoked certificate is not valid according to `verifyCertificate`.
-## 6. Admin / Owner Actions
-### Authorize an Issuer
-Owner calls `authorizeIssuer(issuerAddress)`. The zero address and already-authorized addresses are rejected.
-### Remove an Issuer
-Owner calls `removeIssuer(issuerAddress)`. The current owner cannot be removed, and the target must currently be authorized.
-### Transfer Ownership
-Owner calls `transferOwnership(newOwnerAddress)`. The zero address is rejected. The new owner is automatically authorized as an issuer. Note: the former owner remains in the issuer mapping unless separately removed (the current owner cannot be removed).
-## 7. Revoking a Certificate
-The original issuer or current owner may call `revokeCertificate(hash)`. The certificate must exist and must not already be revoked. After revocation, `verifyCertificate` returns false for that hash.
-## 8. Troubleshooting
-- **Unauthorized issuer:** registration fails if the wallet address is not authorized. Ask the owner to authorize the correct address.
-- **Invalid hash:** zero hash is rejected. Check that the certificate hash was generated correctly.
-- **Duplicate registration:** the same hash cannot be registered twice.
-- **Certificate not found:** verify that the hash is copied correctly and that the correct network/contract is queried.
-- **Already revoked:** a revoked certificate cannot be revoked again.
-- **Revocation denied:** only the original issuer or owner can revoke the certificate.
-- **Transaction failure:** check wallet/network, available gas, and transaction confirmation status.
-## 9. Privacy and Safe Use
-Do not upload or store certificate documents or personal information directly on-chain. The blockchain record is public on a public network. Hashes of predictable information may be guessed, so a hash should not be assumed to make personal information anonymous. Follow your institution's rules for handling student information.
-## 10. Current Availability Note
-The integrated frontend, wallet connection, live contract address, and deployed network were not verified in this source snapshot. UI screenshots and precise click-by-click instructions should be added after those components are completed and tested.
+## 1. Access the application
+
+- [Home](https://certverify-blockchain-frontend.vercel.app/)
+- [Verify](https://certverify-blockchain-frontend.vercel.app/verify)
+- [Register](https://certverify-blockchain-frontend.vercel.app/register)
+- [Dashboard](https://certverify-blockchain-frontend.vercel.app/admin)
+
+Public verification and the dashboard do not require MetaMask or test ETH. This is an educational demonstration; do not use real funds or sensitive student documents.
+
+**Security notice:** An earlier MetaMask warning on the live domain remains unexplained. Do not bypass warnings or approve new live transactions until it is investigated and resolved. Use read-only live demonstrations; use the local application and a dedicated Sepolia test wallet for write demos only if no security warning appears.
+
+## 2. Verify a certificate (no wallet required)
+
+1. Open Verify.
+2. Upload the original PDF (maximum 10 MB), or paste its SHA-256 hash. The PDF is hashed locally, not uploaded to the blockchain.
+3. Click Verify Certificate.
+4. Read the result and, when available, the issuer address and registration timestamp.
+
+| Result | Meaning |
+|---|---|
+| Valid Certificate Record | Hash matches a registered, non-revoked record |
+| Certificate Revoked | Record exists but has been revoked |
+| Certificate Not Registered | No matching record exists |
+| Error | Input or network failure; retry after resolving it |
+
+An active record is not proof of accreditation or academic truth. Even a small change to PDF bytes can change its hash.
+
+Read-only demonstration hash (previously active):
+
+```text
+0x1111111111111111111111111111111111111111111111111111111111111111
+```
+
+Revoked demonstration record:
+
+```text
+0xa9f7da77f318f20b904ea72c05d75243ee35b2006b894262ff5331496689dda2
+```
+
+Statuses reflect the registry at query time and may change. These records demonstrate the software, not authenticated qualifications.
+
+## 3. Dashboard and issuer lookup
+
+1. Open Dashboard. Check the total, active and revoked counters.
+2. Choose Certificates to search by hash, issuer or status.
+3. Choose Event History and open a transaction link on Sepolia Etherscan.
+4. Choose Issuer Management. Enter an Ethereum address and select Check Authorization; this read-only check does not require a wallet.
+5. Refresh Blockchain Data to retrieve the latest events.
+
+## 4. Roles and write-operation workflow (local/test environment)
+
+| Role | Permission |
+|---|---|
+| Verifier | Read certificate records, history and issuer authorization |
+| Authorized issuer | Register unique hashes; revoke certificates originally issued by that wallet |
+| Contract owner | Manage issuers, revoke any existing active certificate, transfer ownership through the contract |
+
+For local use follow the [technical documentation](technical-documentation.md). Use a separate test wallet holding no real assets and Sepolia test ETH for gas. Never share the recovery phrase or private key.
+
+### Register a synthetic certificate
+
+1. Open Register; optional academic fields are not stored.
+2. Select a synthetic PDF up to 10 MB and wait for the SHA-256 hash.
+3. Click Register Certificate. Connect the authorized test wallet if asked and confirm Sepolia.
+4. Read the wallet request and ensure it targets the expected registry `0xbc5729eaff9db5badb32f9d1830f875d4b4d5e1c` and the intended registration. Cancel any unexpected request or warning.
+5. After a successful transaction receipt, open its explorer link and verify the PDF on the verification page.
+
+### Revoke a synthetic record
+
+In the local dashboard, connect the original issuer or owner wallet, select Certificates, locate the intended test record and choose Revoke. Confirm only the intended action and wait for the receipt. Re-check verification; revocation is permanent. Never revoke another team's records for demonstration.
+
+### Manage issuers
+
+Only the contract owner can authorize or remove an issuer. Connect the owner test wallet locally, choose Issuer Management and check the target address. Confirm the intended authorization/removal, wait for the receipt and re-check the address. The current owner cannot be removed. Owner-side UI write tests remain pending; do not borrow or share another person's private key. Ownership transfer is supported by the smart contract but not offered as a dedicated dashboard action.
+
+## 5. Troubleshooting
+
+| Issue | Action |
+|---|---|
+| MetaMask security warning | Cancel; keep security protection enabled and request official review |
+| Unauthorized issuer | Ask the contract owner to check authorization for the correct address |
+| Wrong network | Check Sepolia chain ID 11155111; do not use mainnet funds |
+| Duplicate hash | Verify the existing record; the same hash cannot be registered again |
+| Invalid file or hash | Use PDF up to 10 MB, or a valid 64-digit hexadecimal digest |
+| RPC or transaction error | Check network, wait for receipt if already submitted, and refresh; do not blindly resubmit |
+| Not registered | Check exact PDF bytes, hash, network and contract |
+
+## 6. Safe demonstration sequence
+
+Show the homepage, verify an active sample, verify a revoked sample, view dashboard/event history and check issuer authorization without initiating a write transaction. Show the source repository and [release](https://github.com/torjoymorshad/certverify-blockchain/releases/tag/v1.0.0). Use prior local test evidence for registration and revocation until live wallet safety is established.
