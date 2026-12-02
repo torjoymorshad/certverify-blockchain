@@ -14,15 +14,19 @@
 
 
 
-A security review was performed on the root Hardhat project and the React frontend dependencies.
+A security review was performed on the root Hardhat project and React frontend dependencies.
 
 
 
-The review identified vulnerable versions of `ws`, `cross-spawn`, and `zod`.
+The review identified vulnerable dependency versions involving `ws`, `cross-spawn`, and `zod`.
 
 
 
-Security overrides were applied to resolve the frontend vulnerabilities and the root `ws` vulnerability without downgrading Viem or Hardhat.
+Security overrides were applied to remediate the `ws` and `cross-spawn` findings without downgrading Hardhat or Viem.
+
+
+
+The latest `feature/torjoy-final-integration` branch was merged into this security branch before the final production dependency audits.
 
 
 
@@ -54,7 +58,7 @@ The following overrides were added to `frontend/package.json`:
 
 
 
-\*\*Frontend audit result:\*\*
+\*\*Frontend full audit result:\*\*
 
 \- Before remediation: 3 vulnerabilities (2 high, 1 critical).
 
@@ -63,10 +67,6 @@ The following overrides were added to `frontend/package.json`:
 
 
 \### Root project dependencies
-
-
-
-The root project had a vulnerable `ws` dependency used through Viem and Ethers.
 
 
 
@@ -82,63 +82,167 @@ The installed dependency tree confirms `ws@8.23.1`.
 
 
 
-\*\*Root audit result:\*\*
+\*\*Root full audit result:\*\*
 
 \- Before remediation: 16 high-severity findings.
 
-\- After remediation: 12 high-severity findings.
+\- After remediation: 12 high-severity findings associated with the Zod advisory.
 
 
 
-The remaining findings are associated with the Zod advisory.
+\## 3. Remaining Zod Advisory and Risk Assessment
 
 
 
-\## 3. Remaining Zod Advisory
+\*\*Advisory:\*\* \[GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)
 
 
 
-The installed version is `zod@3.25.76`.
+\*\*CVE:\*\* \[CVE-2023-54404](https://nvd.nist.gov/vuln/detail/CVE-2023-54404)
 
 
 
-The affected dependency chain includes:
+The advisory identifies Zod versions below `4.6.6` as affected. The issue concerns uncontrolled resource consumption when validating oversized collections, potentially causing excessive memory use.
 
 
 
-\- Hardhat 3.22.0
-
-\- @nomicfoundation/hardhat-zod-utils 3.0.9
-
-\- @nomicfoundation/hardhat-keystore 3.1.2
-
-\- @nomicfoundation/hardhat-node-test-runner 3.1.2
-
-\- @nomicfoundation/hardhat-verify 3.1.5
+\### Root project
 
 
 
-The patched Zod version is 4.6.6 or later.
+The root dependency tree contains:
 
 
 
-The current Hardhat dependency tree requests Zod 3 through the `^3.23.8` range.
+\- `zod@3.25.76`
 
 
 
-The suggested `npm audit fix --force` would install Hardhat 2.30.0, which is a breaking downgrade from Hardhat 3.22.0.
+The dependency is required by the existing Hardhat 3 development tooling.
 
 
 
-\*\*Decision:\*\* The forced upgrade was not performed to avoid breaking the existing Hardhat toolchain. The remaining Zod advisory is documented for future upstream remediation.
+Production dependency verification:
+
+
+
+```cmd
+
+npm audit --omit=dev
+
+```
+
+
+
+Result:
+
+
+
+```text
+
+found 0 vulnerabilities
+
+```
+
+
+
+Additional verification:
+
+
+
+```cmd
+
+npm ls zod --omit=dev
+
+```
+
+
+
+Result:
+
+
+
+```text
+
+(empty)
+
+```
+
+
+
+This confirms that Zod is not present in the root production dependency tree. The remaining root Zod findings are associated with development dependencies rather than the production dependency installation.
+
+
+
+\### Frontend project
+
+
+
+The frontend production dependency tree contains:
+
+
+
+```text
+
+viem@2.58.8
+
+&#x20; abitype@1.2.3
+
+&#x20;   zod@4.6.7
+
+```
+
+
+
+Version `4.6.7` is above the advisory's patched version threshold of `4.6.6`.
+
+
+
+Frontend production audit:
+
+
+
+```cmd
+
+npm --prefix frontend audit --omit=dev
+
+```
+
+
+
+Result:
+
+
+
+```text
+
+found 0 vulnerabilities
+
+```
+
+
+
+Therefore, the frontend production dependency tree does not contain a Zod version affected by this advisory.
+
+
+
+\### Remediation decision
+
+
+
+The root project uses Hardhat 3.22.0 and its development tooling requires Zod 3.
+
+
+
+A forced dependency change could downgrade Hardhat to version 2.30.0 and introduce breaking compatibility issues.
+
+
+
+\*\*Decision:\*\* No forced downgrade of Hardhat or Viem was performed. The remaining Zod advisory is documented as a development-tooling risk. It should be revisited when compatible upstream dependency updates become available.
 
 
 
 \## 4. Dependency Compatibility Verification
-
-
-
-The installed dependency versions were checked.
 
 
 
@@ -158,7 +262,9 @@ The installed dependency versions were checked.
 
 | cross-spawn (frontend) | 7.1.2 |
 
-| Zod | 3.25.76 |
+| Zod (root) | 3.25.76 |
+
+| Zod (frontend production) | 4.6.7 |
 
 
 
@@ -166,7 +272,7 @@ No Hardhat or Viem major-version downgrade was performed.
 
 
 
-\## 5. Test and Build Results
+\## 5. Production Security Audit Results
 
 
 
@@ -174,9 +280,35 @@ No Hardhat or Viem major-version downgrade was performed.
 
 |---|---|
 
-| Frontend npm audit | 0 vulnerabilities |
+| Root `npm audit --omit=dev` | 0 vulnerabilities |
 
-| Root npm audit | 12 remaining high-severity Zod findings |
+| Frontend `npm audit --omit=dev` | 0 vulnerabilities |
+
+| Root `npm ls zod --omit=dev` | Empty |
+
+| Frontend production Zod version | 4.6.7 |
+
+
+
+The production dependency audits confirm zero reported vulnerabilities in both projects.
+
+
+
+\## 6. Automated Tests and Build Results
+
+
+
+Previous verification results:
+
+
+
+| Check | Result |
+
+|---|---|
+
+| Frontend full npm audit | 0 vulnerabilities |
+
+| Root full npm audit | 12 remaining Zod-related findings |
 
 | Hardhat tests | 24 passed |
 
@@ -198,5 +330,29 @@ The frontend build produced warnings about a Node.js module being externalized f
 
 
 
-The Hardhat tests also produced a deprecation warning for `hre.network.connect()`. No tests failed
+The Hardhat tests also produced a deprecation warning for `hre.network.connect()`. No tests failed.
+
+
+
+\*\*Final verification after merging the latest integration branch is pending.\*\* The test and build checks must be run again before final approval.
+
+
+
+\## 7. Conclusion
+
+
+
+The frontend and root production dependency audits both report zero vulnerabilities.
+
+
+
+The remaining root Zod findings are limited to the development dependency tree based on the production audit and dependency-tree checks.
+
+
+
+The security changes preserve the existing Hardhat 3 and Viem versions and avoid a forced breaking downgrade.
+
+
+
+The remaining development-tooling advisory is documented for future remediation when compatible upstream updates become available.
 
