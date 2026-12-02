@@ -78,15 +78,21 @@ export async function getRegistryEventHistory(
   ...authorizations,
   ...removals,
   ...transfers,
-].sort((a, b) => {
-  const blockA = a.blockNumber ?? 0n;
-  const blockB = b.blockNumber ?? 0n;
+  ].sort((a, b) => {
+    const blockA = a.blockNumber ?? 0n;
+    const blockB = b.blockNumber ?? 0n;
 
-  if (blockA < blockB) return -1;
-  if (blockA > blockB) return 1;
+    if (blockA < blockB) return -1;
+    if (blockA > blockB) return 1;
 
-  return 0;
-});
+    const logA = a.logIndex ?? 0;
+    const logB = b.logIndex ?? 0;
+
+    if (logA < logB) return -1;
+    if (logA > logB) return 1;
+
+    return 0;
+  });
 
   // Retrieve timestamps for the blocks containing events
   const blockNumbers = [
