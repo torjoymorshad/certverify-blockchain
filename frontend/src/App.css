@@ -581,7 +581,7 @@
 }
 
 /* FOOTER */
-footer {
+.app > footer {
   min-height: 105px;
   padding: 25px 10%;
   display: flex;
@@ -602,7 +602,7 @@ footer {
   font-size: 17px;
 }
 
-footer p {
+.app > footer p {
   color: #8290a9;
   font-size: 11px;
   text-align: center;
@@ -726,7 +726,7 @@ footer p {
     margin-right: 0;
   }
 
-  footer {
+  .app > footer {
     padding: 30px 6%;
     flex-direction: column;
     text-align: center;
@@ -798,7 +798,90 @@ footer p {
     display: none;
   }
 
-  footer p {
+  .app > footer p {
     line-height: 1.8;
   }
+}
+
+/* CertVerify homepage polish — navigation, accessibility and responsive layout */
+.app { min-height: 100vh; }
+.app *, .app *::before, .app *::after { box-sizing: border-box; }
+.app .navbar { height: auto; min-height: 86px; gap: 24px; padding: 16px 6%; }
+.app .logo, .app .nav-button { flex-shrink: 0; }
+.app .nav-links { gap: clamp(14px, 2vw, 30px); flex-wrap: wrap; justify-content: center; }
+.app .nav-links a { white-space: nowrap; padding: 8px 0; }
+.app .nav-links a:hover { color: #a6baff; }
+.app .nav-button { min-height: 44px; }
+.app .nav-button:disabled { opacity: .65; cursor: wait; }
+.app .primary-button, .app .secondary-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 48px; text-align: center; text-decoration: none;
+}
+.app .primary-button span, .app .secondary-button span { margin-left: 0; }
+.app a:focus-visible, .app button:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 4px; }
+.app .hero-section { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.app .hero-content, .app .hero-visual { min-width: 0; }
+.app .dashboard-access { margin-top: 12px; }
+.app .dashboard-access .secondary-button { border-color: #47598a; color: #bacaff; }
+.app .network-indicator {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 14px;
+  padding: 8px 12px; border: 1px solid #34446b; border-radius: 20px;
+  background: #111c34; color: #b9c9ef; font-size: 12px;
+}
+.app .wallet-error {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 16px 6% 0; padding: 14px 18px; border: 1px solid #ad4a62;
+  border-radius: 10px; background: #301b2c; color: #ffc6cf;
+  font-size: 14px; overflow-wrap: anywhere;
+}
+.app .wallet-error button {
+  flex-shrink: 0; border: 0; background: transparent; color: inherit;
+  font: inherit; font-size: 24px; cursor: pointer; min-width: 32px; min-height: 32px;
+}
+.app .hero-visual { min-height: 460px; padding: 30px 0; }
+.app .certificate-card { animation: none; }
+.app .certificate-top, .app .certificate-bottom { gap: 12px; }
+.app .floating-badge { top: 4px; right: 0; }
+.app .security-badge { bottom: 0; left: 0; }
+.app .feature-card { min-width: 0; }
+.app .cta-button { margin-top: 24px; }
+.app .footer-information { text-align: center; }
+.app .footer-information a { display: inline-block; margin-top: 10px; font-size: 12px; color: #a9baff; text-decoration: none; }
+.app .footer-information a:hover { text-decoration: underline; }
+.app .footer-status { white-space: nowrap; }
+@media (max-width: 1000px) {
+  .app .navbar { flex-wrap: wrap; }
+  .app .nav-links { order: 3; width: 100%; }
+  .app .nav-button { margin-left: auto; }
+}
+@media (max-width: 768px) {
+  .app .navbar { min-height: 75px; padding: 16px 5%; gap: 12px; }
+  .app .nav-links { gap: 8px 20px; }
+  .app .nav-links a { font-size: 13px; min-height: 36px; }
+  .app .hero-section { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 56px 6%; }
+  .app .hero-content { width: 100%; }
+  .app .hero-visual { min-height: 0; padding: 20px 0 10px; flex-direction: column; gap: 12px; }
+  .app .floating-badge, .app .security-badge { position: static; align-self: center; }
+  .app .certificate-card { width: min(100%, 360px); }
+  .app .dashboard-access { display: flex; justify-content: center; }
+  .app .cta-section { text-align: center; justify-content: center; }
+  .app .cta-symbol { display: none; }
+  .app .footer-information { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .app .navbar { gap: 10px; }
+  .app .logo { font-size: 18px; gap: 6px; }
+  .app .logo-icon { width: 30px; height: 30px; font-size: 18px; }
+  .app .nav-button { padding: 10px 12px; font-size: 12px; }
+  .app .nav-links { gap: 4px 14px; }
+  .app .hero-content h1 { font-size: clamp(32px, 9vw, 42px); }
+  .app .hero-buttons > a, .app .dashboard-access > a { width: 100%; }
+  .app .certificate-card { padding: 16px; }
+  .app .certificate-top { flex-wrap: wrap; }
+  .app .certificate-bottom { font-size: 8px; }
+  .app .feature-card { padding: 24px; }
+  .app .wallet-error { margin-inline: 5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
