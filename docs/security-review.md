@@ -1,8 +1,8 @@
 # Security Review and Dependency Remediation
 
-**Project:** CertVerify Blockchain  
+**Project:** CertVerify Blockchain
 
-**Review date:** December 2, 2026  
+**Review date:** December 2, 2026
 
 **Branch:** `feature/sabuj-security-review`
 
@@ -21,11 +21,8 @@ The latest `feature/torjoy-final-integration` branch was merged into this securi
 ### Frontend dependencies
 
 | Package | Previous version | Updated version | Result |
-
 |---|---:|---:|---|
-
 | ws | 8.21.0 | 8.23.1 | Fixed |
-
 | cross-spawn | 7.0.6 | 7.1.2 | Fixed |
 
 The following overrides were added to `frontend/package.json`:
@@ -149,23 +146,14 @@ A forced dependency change could downgrade Hardhat to version 2.30.0 and introdu
 ## 4. Dependency Compatibility Verification
 
 | Package | Verified version |
-
 |---|---:|
-
 | Hardhat | 3.22.0 |
-
 | Viem (root) | 2.58.7 |
-
 | Viem (frontend) | 2.58.8 |
-
 | ws (root) | 8.23.1 |
-
 | ws (frontend) | 8.23.1 |
-
 | cross-spawn (frontend) | 7.1.2 |
-
 | Zod (root) | 3.25.76 |
-
 | Zod (frontend production) | 4.6.7 |
 
 No Hardhat or Viem major-version downgrade was performed.
@@ -173,15 +161,10 @@ No Hardhat or Viem major-version downgrade was performed.
 ## 5. Production Security Audit Results
 
 | Check | Result |
-
 |---|---|
-
 | Root `npm audit --omit=dev` | 0 vulnerabilities |
-
 | Frontend `npm audit --omit=dev` | 0 vulnerabilities |
-
 | Root `npm ls zod --omit=dev` | Empty |
-
 | Frontend production Zod version | 4.6.7 |
 
 The production dependency audits confirm zero reported vulnerabilities in both projects.
@@ -191,25 +174,15 @@ The production dependency audits confirm zero reported vulnerabilities in both p
 Final verification results:
 
 | Check | Result |
-
 |---|---|
-
 | Frontend full npm audit | 0 vulnerabilities |
-
 | Root full npm audit | 12 remaining Zod-related findings |
-
 | Hardhat tests | 24 passed |
-
 | Solidity tests | 3 passed |
-
 | Node.js tests | 21 passed |
-
 | TypeScript check | Passed |
-
 | Frontend production build | Passed |
-
 | ESLint | Passed |
-
 | Git diff check | Passed |
 
 The frontend build produced warnings about a Node.js module being externalized for browser compatibility and a JavaScript bundle exceeding 500 kB. The build completed successfully.
