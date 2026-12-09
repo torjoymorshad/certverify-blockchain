@@ -269,7 +269,7 @@ The technical documentation, user guide and workflow diagrams have been updated 
 | Sabuj — Security | Smart contract security review, additional security tests, dependency remediation and security documentation. |
 | Sazu — Frontend | React frontend, page layouts and dashboard interface. |
 | Sajjad — Web3 Integration | MetaMask connection, Viem integration and SHA-256 certificate hashing. |
-| Sumit — Blockchain Deployment | Sepolia deployment, contract verification and blockchain transaction/event history. |
+| Sumit ([@23120202-ctrl](https://github.com/23120202-ctrl)) — Blockchain Deployment | Sepolia deployment, contract verification and blockchain transaction/event history (PR #7). |
 | Rahul — Documentation | Technical documentation, user guide, architecture and workflow diagrams. |
 
 Developed as a six-member academic blockchain project at Tongmyong University.
