@@ -138,3 +138,13 @@ See [security review](security-review.md) and [user guide](user-guide.md).
 ## 12. Team contributions
 
 Golam Morshad Torjoy (project lead): core contract, planning, integration, review, final testing, UI polish and deployment; Sabuj: contract security tests and dependency remediation; Sazu: React frontend; Sajjad: wallet, Viem and hashing; Sumit: Sepolia deployment and event history; Rahul: original technical documentation, user guide and diagrams. This final revision integrates the team's work without replacing original authorship.
+
+## Application Screenshots
+
+Visual references for the CertVerify application are available in the [screenshots folder](screenshots/).
+
+- [Screenshot 1](screenshots/Screenshot%202026-12-10%20224828.png)
+- [Screenshot 2](screenshots/Screenshot%202026-12-10%20224900.png)
+- [Screenshot 3](screenshots/Screenshot%202026-12-10%20224924.png)
+- [Screenshot 4](screenshots/Screenshot%202026-12-10%20225130.png)
+- [Screenshot 5](screenshots/Screenshot%202026-12-10%20225143.png)
