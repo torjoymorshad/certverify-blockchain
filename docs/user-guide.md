@@ -92,3 +92,12 @@ Only the contract owner can authorize or remove an issuer. Connect the owner tes
 ## 6. Safe demonstration sequence
 
 Show the homepage, verify an active sample, verify a revoked sample, view dashboard/event history and check issuer authorization without initiating a write transaction. Show the source repository and [release](https://github.com/torjoymorshad/certverify-blockchain/releases/tag/v1.0.0). Use prior local test evidence for registration and revocation until live wallet safety is established.
+
+## Application Screenshots
+
+Visual references for the CertVerify application are available in the [screenshots folder](screenshots/).
+
+- [Screenshot 1](screenshots/Screenshot%202026-12-10%20224828.png)
+- [Screenshot 2](screenshots/Screenshot%202026-12-10%20224900.png)
+- [Screenshot 3](screenshots/Screenshot%202026-12-10%20225130.png)
+- [Screenshot 4](screenshots/Screenshot%202026-12-10%20225143.png)
