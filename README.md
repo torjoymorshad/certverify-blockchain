@@ -12,7 +12,7 @@ CertVerify is an academic blockchain application for registering, verifying and 
 **Source code:** [GitHub repository](https://github.com/torjoymorshad/certverify-blockchain)  
 **Verified contract:** [0xbc5729eaff9db5badb32f9d1830f875d4b4d5e1c on Sepolia Etherscan](https://sepolia.etherscan.io/address/0xbc5729eaff9db5badb32f9d1830f875d4b4d5e1c#code)
 
-> **Project status:** Integrated and deployed academic prototype. The smart contract is verified on Sepolia Etherscan. Public verification, event history, wallet connection and issuer authorization checks have been demonstrated on the deployed site. Contract registration and revocation are covered by automated tests and have been tested locally. Transactions signed from the deployed website are not yet part of the automated tests. An earlier MetaMask site-security warning remains under investigation; do not bypass it or use a wallet holding real assets.
+> **Project status:** Integrated and deployed academic prototype. The smart contract is verified on Sepolia Etherscan, and a test certificate registration has been recorded on Sepolia. Public verification, event history, wallet connection and issuer authorization checks have been demonstrated on the deployed site. Registration, verification and revocation are covered by automated tests and have been tested locally. An earlier MetaMask site-security warning remains under investigation; do not bypass it or use a wallet holding real assets.
 
 ## Problem Statement
 
