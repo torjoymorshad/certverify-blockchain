@@ -140,7 +140,7 @@ Ownership transfer is exposed by the contract; it is not a dedicated dashboard a
 
 ```text
 certverify-blockchain/
-├── contracts/              # Solidity smart contracts and Solidity tests
+├── contracts/              # CertificateRegistry Solidity smart contract
 ├── test/                   # Automated TypeScript tests
 ├── web3/                   # Shared hashing, wallet, registry and event modules
 │   ├── hash.ts
@@ -210,15 +210,17 @@ npx tsx scripts/check-history.ts
 
 | Check | Result |
 |---|---|
-| Solidity tests | 3 passed |
-| Node.js tests | 21 passed |
-| Total automated tests | 24 passed |
+| CertificateRegistry contract tests | 15 test cases |
+| SHA-256 hashing tests | 4 test cases |
+| Total automated tests | 19 test cases (`npx hardhat test`) |
 | TypeScript | Passed |
 | ESLint | Passed |
 | Vite production build | Passed |
 | Sepolia event history | Passed; five events retrieved during the recorded check |
 | Root production dependency audit | 0 reported vulnerabilities |
 | Frontend production dependency audit | 0 reported vulnerabilities |
+
+The earlier recorded total of 24 included 5 tests from the unmodified Hardhat template `Counter` contract (3 Solidity, 2 Node.js). Those template files have been removed, so the 19 test cases above are the project's own; the counts come from the test sources, and `npx hardhat test` should be run to confirm the current result. A GitHub Actions workflow (`.github/workflows/ci.yml`) now runs compile, test, type check, lint and build on every push and pull request.
 
 Live testing demonstrated the homepage, active and revoked certificate verification, dashboard data, wallet connection, issuer authorization lookup, and non-owner UI restrictions. Navigation, responsive layout and refresh checks were reported without errors. The live site is deployed, but write-operation testing and investigation of the wallet security warning remain open.
 
@@ -265,12 +267,12 @@ The technical documentation, user guide and workflow diagrams have been updated 
 
 | Team member | Responsibilities and contributions |
 |---|---|
-| Golam Morshad Torjoy — Project Lead | Project management, core smart contract, code reviews, Web3/frontend integration, UI refinement, final testing, security review completion and Vercel deployment. |
-| Sabuj — Security | Smart contract security review, additional security tests, dependency remediation and security documentation. |
-| Sazu — Frontend | React frontend, page layouts and dashboard interface. |
-| Sajjad — Web3 Integration | MetaMask connection, Viem integration and SHA-256 certificate hashing. |
+| Torjoy Golam Morshad ([@torjoymorshad](https://github.com/torjoymorshad)) — Project Lead | Project management, core smart contract, code reviews, Web3/frontend integration, UI refinement, final testing, security review completion and Vercel deployment. |
+| Sabuj ([@23120201-sabuj](https://github.com/23120201-sabuj)) — Security | Smart contract security review, additional security tests, dependency remediation and security documentation. |
+| Sazu ([@shamsur681-cloud](https://github.com/shamsur681-cloud)) — Frontend | React frontend, page layouts and dashboard interface. |
+| Sajjad ([@Islam-sajjadul](https://github.com/Islam-sajjadul)) — Web3 Integration | MetaMask connection, Viem integration and SHA-256 certificate hashing. |
 | Sumit ([@23120202-ctrl](https://github.com/23120202-ctrl)) — Blockchain Deployment | Sepolia deployment, contract verification and blockchain transaction/event history (PR #7). |
-| Rahul — Documentation | Technical documentation, user guide, architecture and workflow diagrams. |
+| Rahul ([@chinmoyrahul](https://github.com/chinmoyrahul)) — Documentation | Technical documentation, user guide, architecture and workflow diagrams. |
 
 Developed as a six-member academic blockchain project at Tongmyong University.
 
@@ -279,7 +281,7 @@ Developed as a six-member academic blockchain project at Tongmyong University.
 - Complete the wallet security warning investigation and verify bundled dependencies.
 - Validate live registration, revocation and owner-side issuer administration with dedicated test accounts.
 
-- Add browser-based automated end-to-end tests and continuous integration checks.
+- Add browser-based automated end-to-end tests.
 - Improve RPC resilience, event pagination and frontend bundle size.
 - Explore institution identity verification and governance for real-world use.
 
