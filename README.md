@@ -289,3 +289,10 @@ Developed as a six-member academic blockchain project at Tongmyong University.
 ## License
 
 Distributed under the [MIT License](LICENSE).
+
+## Application Screenshots
+
+The following screenshots provide visual references for the CertVerify application.
+
+![Register Certificate page](docs/screenshots/Screenshot%202026-12-10%20224828.png)
+![Verify Certificate page](docs/screenshots/Screenshot%202026-12-10%20224924.png)
