@@ -143,8 +143,5 @@ Golam Morshad Torjoy (project lead): core contract, planning, integration, revie
 
 Visual references for the CertVerify application are available in the [screenshots folder](screenshots/).
 
-- [Screenshot 1](screenshots/Screenshot%202026-12-10%20224828.png)
-- [Screenshot 2](screenshots/Screenshot%202026-12-10%20224900.png)
-- [Screenshot 3](screenshots/Screenshot%202026-12-10%20224924.png)
-- [Screenshot 4](screenshots/Screenshot%202026-12-10%20225130.png)
-- [Screenshot 5](screenshots/Screenshot%202026-12-10%20225143.png)
+- [Register Certificate page](screenshots/Screenshot%202026-12-10%20224828.png)
+- [Verify Certificate page](screenshots/Screenshot%202026-12-10%20224924.png)
