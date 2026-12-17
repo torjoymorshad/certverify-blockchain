@@ -4,15 +4,15 @@
   "description": "Blockchain-Based Academic Certificate Verification System",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "hardhat test"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/torjoymorshad/certverify-blockchain.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Torjoy Golam Morshad",
+  "license": "MIT",
   "type": "module",
   "bugs": {
     "url": "https://github.com/torjoymorshad/certverify-blockchain/issues"
